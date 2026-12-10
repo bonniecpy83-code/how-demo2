@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>AI 行銷團隊 工作台</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F3F5F8;--panel:#fff;--ink:#16202F;--muted:#5F6B7D;--line:#E2E8F0;--hover:#EAF0F6;--acc:#1F3A5F;--ok:#2E7D5B;--warn:#B8751F;--soft:#F8FAFC;--shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#121821;--panel:#1A2230;--ink:#E8EDF4;--muted:#9AA6B8;--line:#2B3547;--hover:#222C3D;--acc:#8FB0E8;--ok:#5CC49A;--warn:#E3A24F;--soft:#161D2A;--shadow:none}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14.5px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.top{display:flex;align-items:center;gap:14px;height:60px;padding:0 24px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--acc);color:var(--panel);display:grid;place-items:center;font-weight:700;font-size:.8rem}
+.sp{margin-left:auto}
+.seg{display:flex;background:var(--hover);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:5px 20px;border-radius:999px;color:var(--muted);font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow);font-weight:600}
+.me{font-size:.88rem;color:var(--muted)}
+.shell{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:calc(100vh - 60px)}
+nav{padding:20px 12px;border-right:1px solid var(--line);background:var(--panel)}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;margin-bottom:2px;border-radius:8px;color:var(--muted);font-weight:500}
+nav button:hover{color:var(--ink);background:var(--hover)}
+nav button[aria-current="true"]{background:color-mix(in srgb,var(--acc) 10%,transparent);color:var(--acc);font-weight:600;box-shadow:inset 3px 0 0 var(--acc)}
+#view{padding:28px 32px;min-width:0;max-width:1280px;width:100%}
+h2{font-size:1.4rem;margin:0 0 18px}h3{font-size:.95rem;margin:0 0 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px}
+.pj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mu{color:var(--muted);font-size:.85rem}
+.stage{position:relative;container-type:inline-size;line-height:0;background:#F4F7FA;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stage img{width:100%;display:block}
+.chip{position:absolute;transform:translate(-50%,-50%);background:#fff;color:#16202F;border:2px solid var(--c);border-radius:999px;padding:.3cqw 1cqw;font-size:max(10px,1.25cqw);font-weight:700;line-height:1.3;white-space:nowrap;text-align:center}
+.chip small{display:block;font-weight:400;font-size:.8em;color:#5F6B7D}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}
+label{display:block;font-size:.85rem;color:var(--muted)}
+input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+textarea{min-height:90px}
+.btn{min-height:34px;padding:0 14px;border:1px solid var(--line);background:var(--panel);border-radius:8px;font-weight:500}
+.btn:hover{background:var(--hover)}.btn.p{background:var(--acc);color:var(--panel);border-color:var(--acc)}
+.task{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;padding:10px;margin-bottom:8px;background:var(--panel)}
+.task .who{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.85rem}.task .who i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.task p{margin:4px 0 8px}.row{display:flex;gap:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse}
+th{background:var(--soft);font-size:.78rem;font-weight:600;color:var(--muted);padding:10px;text-align:left;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl{overflow-x:auto}
+.tag{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.78rem;font-weight:500;background:color-mix(in srgb,currentColor 12%,transparent)}
+.tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}.tag.mu{color:var(--muted)}
+.cell{display:inline-block;min-width:58px;text-align:center;border-radius:8px;padding:2px 6px;font-size:.85rem;border:1px solid var(--line)}
+.cell.ok{color:var(--ok);border-color:var(--ok)}.cell.leave{color:var(--warn);border-color:var(--warn)}.cell.maint{color:var(--acc);border-color:var(--acc)}
+.pb{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin:6px 0}.pb i{display:block;height:100%;background:var(--acc)}.pb i.hi{background:var(--ok)}.pb i.low{background:var(--warn)}
+.chk{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.chk input{width:18px;height:18px;margin-top:4px}.chk.d span{text-decoration:line-through;color:var(--muted)}
+.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.empty{padding:14px;border:1px dashed var(--line);border-radius:8px;text-align:center;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}.toast.on{opacity:1}
+.auth{max-width:380px;margin:12vh auto;padding:0 16px}
+@media (max-width:860px){.shell{grid-template-columns:1fr}nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}nav button{white-space:nowrap;width:auto}#view{padding:16px}.grid,.pj{grid-template-columns:1fr}.form{grid-template-columns:repeat(2,minmax(0,1fr))}.top{padding:0 12px}.me{display:none}}
+@media print{.top,nav,.noprint,.btn{display:none!important}.shell{display:block}#view{padding:0}}
+</style></head>
+<body>
+<div id="app"></div><div class="toast" id="ts" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SB_URL="https://ecevrueohhmlmgijorxa.supabase.co",SB_KEY="sb_publishable_pE03DPYtYNBqSdowLB0bzA_D9UN8u6H";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0"),ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,TODAY=ymd(new Date()),PERIOD=TODAY.slice(0,7);
+const md=s=>s?s.slice(5).replace("-","/"):"";
+const RL={admin:"管理員",manager:"行銷主管",editor:"編輯者",viewer:"檢視者"};
+const XP={seo:24.9,soc:37.2,ad:50,dat:63.2,rep:75.1};
+const FN=[["home","團隊總覽"],["pj","目前專案"],["dy","日常任務"],["mr","月報繳交"],["kpi","績效 KPI"],["att","出缺勤"],["lv","請假申請"],["ot","加班申請"]];
+const BN=[["team","助手管理"],["set","規則設定"],["mem","成員與權限"],["brand","品牌資料"],["flow","工作流程"],["aud","稽核紀錄"]];
+let ME=null,A=[],AM={},S={},cur="home",mode="f",WK=0;
+const can={edit:()=>["admin","manager","editor"].includes(ME.role),app:()=>["admin","manager"].includes(ME.role),adm:()=>ME.role==="admin"};
+function toast(m){const e=$("ts");e.textContent=m;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2600)}
+async function q(p){const{data,error}=await p;if(error){toast(error.message);throw error}return data}
+function csv(name,rows){const c=x=>{let s=String(x??"");if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(c).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download=name+".csv";a.click()}
+const opts=(a,sel)=>a.map(x=>`<option value="${esc(x[0])}"${x[0]==sel?" selected":""}>${esc(x[1])}</option>`).join("");
+const aopt=(onlyOn)=>opts(A.filter(a=>!onlyOn||a.enabled).map(a=>[a.key,a.title+" · "+a.name]));
+const bar=p=>`<div class="pb"><i class="${p>=90?"hi":p<70?"low":""}" style="width:${p}%"></i></div>`;
+const ST={pending:["待審核","warn"],approved:["已核准","ok"],rejected:["已駁回","mu"]};
+const who=k=>AM[k]?`${esc(AM[k].title)} · ${esc(AM[k].name)}`:esc(k);
+const note=()=>can.edit()?"":`<div class="empty noprint" style="margin-bottom:14px">目前身分是「${RL[ME.role]}」，僅可檢視資料。</div>`;
+
+/* ---------- auth ---------- */
+function authUI(msg){$("app").innerHTML=`<div class="auth card"><h2>AI 行銷團隊 工作台</h2><div style="display:grid;gap:10px"><div><label for="em">Email</label><input id="em" type="email" autocomplete="email"></div><div><label for="pw">密碼（至少 8 碼）</label><input id="pw" type="password" autocomplete="current-password"></div><div><label for="nm">姓名（註冊時填寫）</label><input id="nm"></div><div class="row"><button class="btn p" id="lg">登入</button><button class="btn" id="sg">註冊</button></div><div class="mu" id="am">${esc(msg||"")}</div></div></div>`;
+$("lg").onclick=async()=>{const{error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});error?$("am").textContent="登入失敗："+error.message:boot()};
+$("sg").onclick=async()=>{const{data,error}=await sb.auth.signUp({email:$("em").value.trim(),password:$("pw").value,options:{data:{name:$("nm").value.trim()}}});if(error)return $("am").textContent="註冊失敗："+error.message;data.session?boot():$("am").textContent="註冊成功，請到信箱點確認連結後再登入。"}}
+async function boot(){const{data:{session}}=await sb.auth.getSession();if(!session)return authUI();
+ME=await q(sb.from("profiles").select("*").eq("id",session.user.id).single());shell();await base();go()}
+async function base(){A=await q(sb.from("assistants").select("*").order("sort"));AM=Object.fromEntries(A.map(a=>[a.key,a]));const s=await q(sb.from("settings").select("*"));S=Object.fromEntries(s.map(x=>[x.key,x.value]))}
+function shell(){$("app").innerHTML=`<header class="top"><span class="logo">AI</span><b>AI 行銷團隊</b>${can.adm()?`<div class="seg sp" role="group"><button data-m="f" aria-pressed="${mode=="f"}">前台</button><button data-m="b" aria-pressed="${mode=="b"}">後台</button></div>`:'<span class="sp"></span>'}<span class="me">${esc(ME.name)}・${RL[ME.role]}</span><button class="btn" id="out">登出</button></header><div class="shell"><nav id="nav" aria-label="主選單"></nav><main id="view"></main></div>`;
+$("out").onclick=async()=>{await sb.auth.signOut();ME=null;authUI()};
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;cur=(mode=="f"?FN:BN)[0][0];shell();bind();go()});bind()}
+function bind(){const v=$("view"),n=$("nav");
+n.innerHTML=(mode=="f"?FN:BN).map(x=>`<button data-v="${x[0]}" aria-current="${x[0]==cur}">${x[1]}</button>`).join("");
+n.querySelectorAll("button").forEach(b=>b.onclick=()=>{cur=b.dataset.v;n.querySelectorAll("button").forEach(x=>x.setAttribute("aria-current",x==b));go()});
+if(!v._b){v._b=1;v.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!["INPUT","SELECT","FORM","TEXTAREA"].includes(b.tagName))run(b,b.dataset.act)});
+v.addEventListener("change",e=>{const b=e.target.closest("[data-chg]");if(b)run(b,b.dataset.chg)});
+v.addEventListener("submit",e=>{e.preventDefault();run(e.target,e.target.dataset.act)})}}
+async function run(el,k){try{await H[k](el)}catch(e){}}
+async function go(){const v=$("view");v.innerHTML='<div class="empty">載入中…</div>';try{v.innerHTML=await V[cur]()}catch(e){v.innerHTML=`<div class="empty">載入失敗：${esc(e.message)}</div>`}}
+
+/* ---------- views ---------- */
+const V={};
+const tcard=(t,acts)=>{const a=AM[t.assignee]||{};return `<div class="task" style="--c:${esc(a.color)}"><div class="who"><i></i>${who(t.assignee)}</div><p>${esc(t.title)}<br><span class="mu">優先級 ${esc(t.priority)}${t.due_date?"　截止 "+md(t.due_date):""}</span></p>${acts?`<div class="row">${acts}</div>`:""}</div>`};
+V.home=async()=>{const[tk,lv]=await Promise.all([q(sb.from("tasks").select("*").neq("status","done").order("created_at",{ascending:false})),q(sb.from("leave_requests").select("assistant").eq("leave_date",TODAY).eq("status","approved"))]);
+const off=new Set(lv.map(x=>x.assistant)),rv=tk.filter(t=>t.status=="review"),dg=tk.filter(t=>t.status=="doing");
+const chips=A.map(a=>{const s=rv.some(t=>t.assignee==a.key)?"等你審核":dg.some(t=>t.assignee==a.key)?"工作中":"待命",l=!a.enabled?"已停用":off.has(a.key)?"請假中":s;return `<div class="chip" style="left:${XP[a.key]||50}%;top:93%;--c:${esc(a.color)}">${esc(a.name)}<small>${esc(a.title)} · ${l}</small></div>`}).join("")+`<div class="chip" style="left:58.8%;top:29%;--c:#16202F">Mia<small>主管</small></div>`;
+const ap=t=>can.app()?`<button class="btn p" data-act="tk" data-to="done" data-id="${t.id}">核准</button><button class="btn" data-act="tk" data-to="doing" data-id="${t.id}">退回修改</button>`:"";
+const sub=t=>can.edit()?`<button class="btn" data-act="tk" data-to="review" data-id="${t.id}">送審</button>`:"";
+return `<h2>團隊總覽</h2>${note()}<div class="grid"><div><div class="stage"><img src="assets/team.jpg" alt="主管與五位助手">${chips}</div>${can.edit()?`<form class="card form" style="margin-top:12px" data-act="newtk"><div><label for="ta">指派給</label><select id="ta" name="a">${aopt(1)}</select></div><div><label for="tp">優先級</label><select id="tp" name="p"><option>高</option><option selected>中</option><option>低</option></select></div><div><label for="td">截止日</label><input id="td" name="d" type="date"></div><div><label for="tt">任務內容</label><input id="tt" name="t" required maxlength="200"></div><button class="btn p">指派任務</button></form>`:""}</div>
+<div><div class="card"><h3>待審核（${rv.length}）</h3>${rv.map(t=>tcard(t,ap(t))).join("")||'<div class="empty">沒有待審核項目</div>'}</div><div class="card"><h3>進行中（${dg.length}）</h3>${dg.map(t=>tcard(t,sub(t))).join("")||'<div class="empty">沒有進行中任務</div>'}</div></div></div>`};
+V.pj=async()=>{const p=await q(sb.from("projects").select("*,project_members(assistant_key)").order("created_at",{ascending:false}));
+const e=can.edit();return `<h2>目前專案</h2>${note()}${e?`<form class="card form" data-act="newpj"><div><label for="pn">專案名稱</label><input id="pn" name="n" required maxlength="100"></div><div><label for="po">成員</label><select id="po" name="m" multiple size="3">${aopt()}</select></div><div><label for="pd">截止日</label><input id="pd" name="d" type="date"></div><button class="btn p">建立專案</button></form>`:""}<div class="pj">${p.map(x=>`<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(x.name)}</b><span class="tag ${x.status=="有風險"?"warn":x.status=="已結案"?"mu":"ok"}">${x.status}</span></div><div class="mu">負責人 ${esc(x.owner)}${x.due_date?"　截止 "+md(x.due_date):""}</div>${bar(x.progress)}<div class="mu">完成 ${x.progress}%　成員：${x.project_members.map(m=>esc(AM[m.assistant_key]?.name)).join("、")||"—"}</div>${e?`<div class="row" style="margin-top:8px"><input type="number" min="0" max="100" value="${x.progress}" style="width:80px" data-chg="pgp" data-id="${x.id}" aria-label="進度"><select style="width:110px" data-chg="pgs" data-id="${x.id}" aria-label="狀態">${["進行中","有風險","已結案"].map(s=>`<option${s==x.status?" selected":""}>${s}</option>`).join("")}</select></div>`:""}</div>`).join("")||'<div class="empty">還沒有專案</div>'}</div>`};
+V.dy=async()=>{const d=await q(sb.from("daily_tasks").select("*").eq("work_date",TODAY).order("title"));
+return `<h2>日常任務　<span class="mu">${TODAY}</span></h2>${note()}${can.edit()?`<form class="card form" data-act="newdy"><div><label for="da">助手</label><select id="da" name="a">${aopt(1)}</select></div><div style="grid-column:span 2"><label for="dt">新增今日作業</label><input id="dt" name="t" required maxlength="120"></div><button class="btn p">新增</button></form>`:""}<div class="pj">${A.map(a=>{const l=d.filter(x=>x.assistant==a.key),n=l.filter(x=>x.done).length,p=l.length?Math.round(n/l.length*100):0;return `<div class="card"><div class="row" style="justify-content:space-between"><b>${who(a.key)}</b><span class="tag mu">${n} / ${l.length}（上限 ${a.daily_limit}・${esc(a.tone)}）</span></div>${bar(p)}${l.map(x=>`<label class="chk${x.done?" d":""}"><input type="checkbox" data-chg="dyck" data-id="${x.id}"${x.done?" checked":""}${can.edit()?"":" disabled"}><span>${esc(x.title)}</span></label>`).join("")||'<div class="mu">今天還沒有作業</div>'}</div>`}).join("")}</div>`};
+V.mr=async()=>{const r=await q(sb.from("monthly_reports").select("*").eq("period",PERIOD)),m=Object.fromEntries(r.map(x=>[x.assistant,x])),due=Number(S.report_due_day||28),dd=new Date(PERIOD+"-"+pad(due)+"T00:00:00"),days=Math.ceil((dd-new Date())/864e5),L={todo:["未開始","mu"],writing:["撰寫中","warn"],uploaded:["已上傳","ok"]},left=A.filter(a=>(m[a.key]?.status||"todo")!="uploaded").length;
+return `<h2>月報繳交</h2>${note()}<div class="card"><b>每月 ${due} 日前上傳月報</b><div class="mu">本期（${PERIOD}）截止 ${md(PERIOD+"-"+pad(due))}，${days>=0?`剩 ${days} 天`:`已逾期 ${-days} 天`}，尚有 ${left} 位未繳。</div></div><div class="card tbl"><div class="row noprint" style="margin-bottom:10px"><button class="btn" data-act="exmr">匯出 Excel（CSV）</button><button class="btn" data-act="print">匯出 PDF</button></div><table><thead><tr><th>助手</th><th>狀態</th><th>檔案</th><th class="noprint"></th></tr></thead><tbody>${A.map(a=>{const x=m[a.key]||{status:"todo"},s=L[x.status];return `<tr><td><b>${who(a.key)}</b></td><td><span class="tag ${s[1]}">${s[0]}</span></td><td>${x.file_name?`<button class="btn" data-act="mrdl" data-p="${esc(x.file_path)}">${esc(x.file_name)}</button>`:"—"}</td><td class="noprint">${can.edit()?`<input type="file" data-chg="mrup" data-k="${a.key}" aria-label="上傳月報">`:""}</td></tr>`}).join("")}</tbody></table></div>`};
+V.kpi=async()=>{const k=await q(sb.from("kpi_metrics").select("*").eq("period",PERIOD).order("assistant")),pc=x=>Math.min(100,Math.round((x.lower_is_better?x.target/(x.actual||1):x.actual/(x.target||1))*100));
+return `<h2>績效 KPI　<span class="mu">${PERIOD}</span></h2>${note()}${can.app()?`<form class="card form" data-act="newkpi"><div><label for="ka">助手</label><select id="ka" name="a">${aopt()}</select></div><div><label for="kn">指標名稱</label><input id="kn" name="n" required></div><div><label for="kt">目標值</label><input id="kt" name="t" type="number" step="any" required></div><div><label><input type="checkbox" name="l"> 越低越好</label><button class="btn p" style="margin-top:6px">新增指標</button></div></form>`:""}<div class="card tbl"><div class="row noprint" style="margin-bottom:10px"><button class="btn" data-act="exkpi">匯出 Excel（CSV）</button><button class="btn" data-act="print">匯出 PDF</button></div><table><thead><tr><th>助手</th><th>指標</th><th>目標</th><th>實際</th><th style="min-width:140px">達成率</th></tr></thead><tbody>${k.map(x=>`<tr><td>${who(x.assistant)}</td><td>${esc(x.name)}${x.lower_is_better?' <span class="mu">（越低越好）</span>':""}</td><td>${x.target}</td><td>${can.app()?`<input type="number" step="any" value="${x.actual}" style="width:90px" data-chg="kpia" data-id="${x.id}" aria-label="實際值">`:x.actual}</td><td>${pc(x)}%${bar(pc(x))}</td></tr>`).join("")||'<tr><td colspan="5" class="mu">本月還沒有 KPI 指標</td></tr>'}</tbody></table></div>`};
+V.att=async()=>{const mon=new Date();mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7)+7*WK);
+const D=[0,1,2,3,4].map(i=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return{k:ymd(d),l:"週"+"一二三四五"[i]+" "+(d.getMonth()+1)+"/"+d.getDate()}});
+const[lv,ot]=await Promise.all([q(sb.from("leave_requests").select("assistant,type,leave_date").eq("status","approved").gte("leave_date",D[0].k).lte("leave_date",D[4].k)),q(sb.from("overtime_requests").select("assistant,work_date,hours").eq("status","approved").gte("work_date",D[0].k).lte("work_date",D[4].k))]);
+const LM={},OM={};lv.forEach(x=>LM[x.assistant+x.leave_date]=x.type=="維護調校"?"maint":"leave");ot.forEach(x=>OM[x.assistant+x.work_date]=(OM[x.assistant+x.work_date]||0)+x.hours);
+const AL={ok:"出勤",leave:"請假",maint:"維護"},st=(a,d)=>LM[a+d.k]||(d.k<=TODAY?"ok":"");
+const rate=a=>{const p=D.filter(d=>d.k<=TODAY);return p.length?Math.round(p.filter(d=>st(a,d)=="ok").length/p.length*100)+"%":"—"};
+window._att=[["助手",...D.map(d=>d.l),"出勤率"],...A.map(a=>[a.title+" "+a.name,...D.map(d=>(AL[st(a.key,d)]||"")+(OM[a.key+d.k]?" 加班"+OM[a.key+d.k]+"h":"")),rate(a.key)])];
+return `<h2>出缺勤</h2><div class="card tbl"><div class="row noprint" style="margin-bottom:10px"><button class="btn" data-act="wk" data-w="-1">上一週</button><button class="btn" data-act="wk" data-w="0">本週</button><button class="btn" data-act="wk" data-w="1">下一週</button><button class="btn" data-act="exatt">匯出 Excel（CSV）</button><button class="btn" data-act="print">匯出 PDF</button></div><table><thead><tr><th>助手</th>${D.map(d=>`<th>${d.l}</th>`).join("")}<th>出勤率</th></tr></thead><tbody>${A.map(a=>`<tr><td><b>${who(a.key)}</b></td>${D.map(d=>{const s=st(a.key,d),o=OM[a.key+d.k];return `<td>${s?`<span class="cell ${s}">${AL[s]}</span>`:"—"}${o?`<br><span class="tag warn">加班 ${o}h</span>`:""}</td>`}).join("")}<td>${rate(a.key)}</td></tr>`).join("")}</tbody></table><p class="mu">已核准的請假與加班會自動顯示。出勤率只計算到今天為止。</p></div>`};
+const reqList=(r,date,extra,cls)=>r.map(x=>{const s=ST[x.status];return `<div class="task" style="--c:${esc(AM[x.assistant]?.color)}"><div class="who"><i></i>${who(x.assistant)}　<span class="tag ${s[1]}">${s[0]}</span></div><p>${extra(x)}　${md(x[date])}　事由：${esc(x.reason||"—")}</p>${x.status=="pending"&&can.app()?`<div class="row"><button class="btn p" data-act="${cls}" data-to="approved" data-id="${x.id}">核准</button><button class="btn" data-act="${cls}" data-to="rejected" data-id="${x.id}">駁回</button></div>`:""}</div>`}).join("")||'<div class="empty">目前沒有申請</div>';
+V.lv=async()=>{const y=TODAY.slice(0,4),r=await q(sb.from("leave_requests").select("*").order("created_at",{ascending:false}).limit(100)),quota=Number(S.leave_quota||10);
+const used=k=>r.filter(x=>x.assistant==k&&x.type=="特休"&&x.status!="rejected"&&x.leave_date.startsWith(y)).length;
+return `<h2>請假申請</h2>${note()}${can.edit()?`<form class="card form" data-act="newlv"><div><label for="la">助手</label><select id="la" name="a">${aopt()}</select></div><div><label for="lt">假別</label><select id="lt" name="t"><option>特休</option><option>事假</option><option>病假</option><option>維護調校</option></select></div><div><label for="ld">日期</label><input id="ld" name="d" type="date" required></div><div><label for="lr">事由</label><input id="lr" name="r" maxlength="200"></div><button class="btn p">送出申請</button></form>`:""}<div class="card tbl"><h3>特休餘額（年度 ${quota} 天，需提前 ${S.leave_notice_days} 天）</h3><table><thead><tr><th>助手</th><th>已用</th><th>剩餘</th></tr></thead><tbody>${A.map(a=>`<tr><td>${who(a.key)}</td><td>${used(a.key)} 天</td><td>${Math.max(0,quota-used(a.key))} 天</td></tr>`).join("")}</tbody></table></div>${reqList(r,"leave_date",x=>esc(x.type),"lvr")}`};
+V.ot=async()=>{const r=await q(sb.from("overtime_requests").select("*").order("created_at",{ascending:false}).limit(100)),lim=Number(S.ot_limit||46),hrs=k=>r.filter(x=>x.assistant==k&&x.status=="approved"&&x.work_date.startsWith(PERIOD)).reduce((s,x)=>s+x.hours,0);
+return `<h2>加班申請</h2>${note()}${can.edit()?`<form class="card form" data-act="newot"><div><label for="oa">助手</label><select id="oa" name="a">${aopt()}</select></div><div><label for="od">日期</label><input id="od" name="d" type="date" required></div><div><label for="oh">時數</label><select id="oh" name="h"><option>1</option><option>2</option><option>3</option><option>4</option></select></div><div><label for="or">事由</label><input id="or" name="r" maxlength="200"></div><button class="btn p">送出申請</button></form>`:""}<div class="card tbl"><h3>本月加班（已核准，上限 ${lim} 小時）</h3><table><thead><tr><th>助手</th><th>時數</th><th style="min-width:160px">使用率</th></tr></thead><tbody>${A.map(a=>{const n=hrs(a.key),p=Math.min(100,Math.round(n/lim*100));return `<tr><td>${who(a.key)}</td><td>${n} 小時</td><td><div class="pb"><i class="${p>=80?"low":""}" style="width:${p}%"></i></div></td></tr>`}).join("")}</tbody></table></div>${reqList(r,"work_date",x=>`加班 ${x.hours} 小時`,"otr")}`};
+
+/* back office (admin) */
+V.team=async()=>`<h2>助手管理</h2><div class="card tbl"><table><thead><tr><th>助手</th><th>語氣</th><th>每日上限</th><th>啟用</th><th>版本</th><th>提示詞</th></tr></thead><tbody>${A.map(a=>`<tr><td><b>${who(a.key)}</b><div class="mu">${esc(a.duties)}</div></td><td><select data-chg="ast" data-k="${a.key}" data-f="tone" aria-label="語氣">${["專業","親切","活潑"].map(t=>`<option${t==a.tone?" selected":""}>${t}</option>`).join("")}</select></td><td><input type="number" min="1" max="50" value="${a.daily_limit}" style="width:72px" data-chg="ast" data-k="${a.key}" data-f="daily_limit" aria-label="每日上限"></td><td><input type="checkbox" data-chg="ast" data-k="${a.key}" data-f="enabled"${a.enabled?" checked":""} aria-label="啟用"></td><td>v${Number(a.prompt_version).toFixed(1)}</td><td><textarea id="pr-${a.key}">${esc(a.prompt)}</textarea><button class="btn p" style="margin-top:6px" data-act="astp" data-k="${a.key}">儲存提示詞</button></td></tr>`).join("")}</tbody></table></div>`;
+V.set=async()=>{const f=[["report_due_day","月報截止日（每月 1–28）","number"],["ot_limit","每月加班上限（小時）","number"],["leave_quota","每年特休額度（天）","number"],["leave_notice_days","請假需提前（天）","number"],["work_start","上班開始","time"],["work_end","上班結束","time"]];
+return `<h2>規則設定</h2><form class="card form" data-act="saveset">${f.map(x=>`<div><label for="s-${x[0]}">${x[1]}</label><input id="s-${x[0]}" name="${x[0]}" type="${x[2]}" value="${esc(S[x[0]])}" required></div>`).join("")}<button class="btn p">儲存規則</button></form>`};
+V.mem=async()=>{const p=await q(sb.from("profiles").select("*").order("created_at"));return `<h2>成員與權限</h2><div class="card tbl"><table><thead><tr><th>成員</th><th>角色</th><th>加入時間</th></tr></thead><tbody>${p.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td><select data-chg="role" data-id="${x.id}" aria-label="角色"${x.id==ME.id?" disabled":""}>${Object.entries(RL).map(r=>`<option value="${r[0]}"${r[0]==x.role?" selected":""}>${r[1]}</option>`).join("")}</select></td><td>${x.created_at.slice(0,10)}</td></tr>`).join("")}</tbody></table></div><div class="card"><h3>角色權限</h3><div class="mu">檢視者：只能讀取。編輯者：可新增任務、請假、加班、勾選作業、上傳月報。行銷主管：另可核准與駁回、管理 KPI、看稽核紀錄。管理員：另可改助手、規則、角色與品牌資料。</div></div>`};
+V.brand=async()=>{const b=await q(sb.from("brand_profile").select("*").eq("id",1).single()),f=[["name","品牌名稱"],["industry","產業"],["tone","品牌語氣"],["audience","目標客群"],["competitors","主要競爭對手"],["goal","本季目標"]];
+return `<h2>品牌資料</h2><form class="card form" data-act="savebr">${f.map(x=>`<div><label for="b-${x[0]}">${x[1]}</label><input id="b-${x[0]}" name="${x[0]}" value="${esc(b[x[0]])}" maxlength="200"></div>`).join("")}<button class="btn p">儲存</button></form>`};
+V.flow=async()=>{const r=await q(sb.from("workflow_rules").select("*").order("sort"));return `<h2>工作流程</h2><div class="card">${r.map(x=>`<div class="set"><div>${esc(x.label)}</div><input type="checkbox" data-chg="rule" data-id="${x.id}"${x.enabled?" checked":""} aria-label="${esc(x.label)}"></div>`).join("")}</div><div class="mu">規則開關已儲存在資料庫，會在後續版本串接自動交接動作。</div>`};
+V.aud=async()=>{const l=await q(sb.from("audit_log").select("*").order("created_at",{ascending:false}).limit(100));return `<h2>稽核紀錄</h2><div class="card tbl"><table><thead><tr><th>時間</th><th>操作者</th><th>動作</th><th>內容</th></tr></thead><tbody>${l.map(x=>`<tr><td style="white-space:nowrap">${new Date(x.created_at).toLocaleString("zh-TW")}</td><td>${esc(x.actor_name||"系統")}</td><td>${esc(x.action)}</td><td class="mu" style="word-break:break-all">${esc(x.detail)}</td></tr>`).join("")||'<tr><td colspan="4" class="mu">還沒有紀錄</td></tr>'}</tbody></table></div>`};
+
+/* ---------- actions ---------- */
+const H={};
+const upd=async(t,id,v,m)=>{await q(sb.from(t).update(v).eq("id",id));toast(m);go()};
+H.print=()=>window.print();
+H.wk=b=>{WK=b.dataset.w=="0"?0:Math.max(-8,Math.min(8,WK+ +b.dataset.w));go()};
+H.exatt=()=>csv("出缺勤",window._att);
+H.newtk=async f=>{const d=new FormData(f);await q(sb.from("tasks").insert({assignee:d.get("a"),title:d.get("t"),priority:d.get("p"),due_date:d.get("d")||null}));toast("已指派任務");go()};
+H.tk=b=>upd("tasks",b.dataset.id,{status:b.dataset.to},b.dataset.to=="done"?"已核准":b.dataset.to=="review"?"已送審":"已退回修改");
+H.newpj=async f=>{const d=new FormData(f),p=await q(sb.from("projects").insert({name:d.get("n"),due_date:d.get("d")||null,owner:ME.name}).select().single());const m=d.getAll("m");if(m.length)await q(sb.from("project_members").insert(m.map(k=>({project_id:p.id,assistant_key:k}))));toast("已建立專案");go()};
+H.pgp=e=>upd("projects",e.dataset.id,{progress:Math.max(0,Math.min(100,+e.value||0)),...(+e.value>=100?{status:"已結案"}:{})},"進度已更新");
+H.pgs=e=>upd("projects",e.dataset.id,{status:e.value},"狀態已更新");
+H.newdy=async f=>{const d=new FormData(f),k=d.get("a"),a=AM[k];if(!a.enabled)return toast(a.title+"已停用");const n=await q(sb.from("daily_tasks").select("id").eq("assistant",k).eq("work_date",TODAY));if(n.length>=a.daily_limit)return toast(`${a.title}已達每日任務上限 ${a.daily_limit} 項`);await q(sb.from("daily_tasks").insert({assistant:k,title:d.get("t")}));toast("已新增作業");go()};
+H.dyck=e=>upd("daily_tasks",e.dataset.id,{done:e.checked},"已更新");
+H.mrup=async e=>{const f=e.files[0];if(!f)return;if(f.size>20*1048576)return toast("檔案不可超過 20 MB");const k=e.dataset.k,path=`${PERIOD}/${k}/${Date.now()}-${f.name.replace(/[^\w.\-]/g,"_")}`;const{error}=await sb.storage.from("reports").upload(path,f);if(error)return toast(error.message);await q(sb.from("monthly_reports").upsert({assistant:k,period:PERIOD,status:"uploaded",file_path:path,file_name:f.name,uploaded_at:new Date().toISOString()},{onConflict:"assistant,period"}));toast("月報已上傳");go()};
+H.mrdl=async b=>{const{data,error}=await sb.storage.from("reports").createSignedUrl(b.dataset.p,60);error?toast(error.message):window.open(data.signedUrl,"_blank","noopener")};
+H.exmr=async()=>{const r=await q(sb.from("monthly_reports").select("*").eq("period",PERIOD)),m=Object.fromEntries(r.map(x=>[x.assistant,x])),L={todo:"未開始",writing:"撰寫中",uploaded:"已上傳"};csv("月報-"+PERIOD,[["助手","狀態","檔案","上傳時間"],...A.map(a=>{const x=m[a.key]||{};return[a.title+" "+a.name,L[x.status||"todo"],x.file_name||"",x.uploaded_at||""]})])};
+H.newkpi=async f=>{const d=new FormData(f);await q(sb.from("kpi_metrics").insert({assistant:d.get("a"),name:d.get("n"),target:+d.get("t"),lower_is_better:!!d.get("l"),period:PERIOD}));toast("已新增指標");go()};
+H.kpia=e=>upd("kpi_metrics",e.dataset.id,{actual:+e.value||0},"實際值已更新");
+H.exkpi=async()=>{const k=await q(sb.from("kpi_metrics").select("*").eq("period",PERIOD));csv("KPI-"+PERIOD,[["助手","指標","目標","實際","達成率"],...k.map(x=>[(AM[x.assistant]?.name)||x.assistant,x.name,x.target,x.actual,Math.min(100,Math.round((x.lower_is_better?x.target/(x.actual||1):x.actual/(x.target||1))*100))+"%"])])};
+H.newlv=async f=>{const d=new FormData(f),k=d.get("a"),ty=d.get("t"),dt=d.get("d"),diff=Math.round((new Date(dt+"T00:00:00")-new Date(TODAY+"T00:00:00"))/864e5),n=Number(S.leave_notice_days||0);if(diff<n)return toast(`請假需提前 ${n} 天申請`);
+if(ty=="特休"){const y=dt.slice(0,4),u=await q(sb.from("leave_requests").select("id").eq("assistant",k).eq("type","特休").neq("status","rejected").gte("leave_date",y+"-01-01").lte("leave_date",y+"-12-31"));if(u.length+1>Number(S.leave_quota||10))return toast("特休額度不足")}
+await q(sb.from("leave_requests").insert({assistant:k,type:ty,leave_date:dt,reason:d.get("r")||""}));toast("已送出，等待主管審核");go()};
+H.lvr=b=>upd("leave_requests",b.dataset.id,{status:b.dataset.to},b.dataset.to=="approved"?"已核准請假，出勤表已更新":"已駁回");
+H.newot=async f=>{const d=new FormData(f),k=d.get("a"),dt=d.get("d"),h=+d.get("h"),lim=Number(S.ot_limit||46),r=await q(sb.from("overtime_requests").select("hours").eq("assistant",k).neq("status","rejected").gte("work_date",dt.slice(0,7)+"-01").lte("work_date",dt.slice(0,7)+"-31"));if(r.reduce((s,x)=>s+x.hours,0)+h>lim)return toast(`超過每月加班上限 ${lim} 小時`);await q(sb.from("overtime_requests").insert({assistant:k,work_date:dt,hours:h,reason:d.get("r")||""}));toast("已送出，等待主管審核");go()};
+H.otr=b=>upd("overtime_requests",b.dataset.id,{status:b.dataset.to},b.dataset.to=="approved"?"已核准加班":"已駁回");
+H.ast=async e=>{const f=e.dataset.f,v=f=="enabled"?e.checked:f=="daily_limit"?Math.max(1,Math.min(50,+e.value||8)):e.value;await q(sb.from("assistants").update({[f]:v}).eq("key",e.dataset.k));await base();toast("已更新");go()};
+H.astp=async b=>{const a=AM[b.dataset.k];await q(sb.from("assistants").update({prompt:$("pr-"+a.key).value,prompt_version:Math.round((Number(a.prompt_version)+.1)*10)/10}).eq("key",a.key));await base();toast("提示詞已儲存");go()};
+H.saveset=async f=>{const d=new FormData(f),n=["report_due_day","ot_limit","leave_quota","leave_notice_days"],rows=[];for(const[k,v]of d.entries())rows.push({key:k,value:n.includes(k)?Number(v):v});const due=rows.find(r=>r.key=="report_due_day").value;if(!(due>=1&&due<=28))return toast("月報截止日請輸入 1 到 28");await q(sb.from("settings").upsert(rows));await base();toast("規則已儲存");go()};
+H.role=async e=>{await q(sb.from("profiles").update({role:e.value}).eq("id",e.dataset.id));toast("角色已更新");go()};
+H.savebr=async f=>{await q(sb.from("brand_profile").update(Object.fromEntries(new FormData(f))).eq("id",1));toast("品牌資料已儲存");go()};
+H.rule=e=>upd("workflow_rules",e.dataset.id,{enabled:e.checked},"規則已更新");
+
+sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_OUT"&&ME){ME=null;authUI()}});
+boot();
+</script></body></html>
