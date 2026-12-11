@@ -1,6 +1,6 @@
 # AI 行銷團隊 工作台
 
-純靜態網站（`index.html` + `team.jpg`），資料與登入由 Supabase 提供。
+純靜態網站（`index.html` + `assets/team.jpg`），資料與登入由 Supabase 提供。
 
 - Supabase 專案：`how demo`（ecevrueohhmlmgijorxa，ap-southeast-1）
 - 資料庫結構、RLS 權限與 Storage（reports bucket）已建立完成
@@ -10,7 +10,7 @@
 ## 上線到 GitHub Pages
 
 1. 在 GitHub 建立新的 repository（例如 `ai-team-workbench`）
-2. 把這個資料夾的檔案放到 repo 根目錄：`index.html`、`team.jpg`、`README.md`
+2. 把這個資料夾的檔案放到 repo 根目錄：`index.html`、`assets/team.jpg`、`README.md`
    ```bash
    git init
    git add .
